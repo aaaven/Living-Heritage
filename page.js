@@ -43,15 +43,24 @@ viewer.addEventListener('click', event => {
 
 // Keep the elevation, plan and eye-level study on the same rule.
 const input = document.getElementById('bays');
-const ruleFigure = document.querySelector('#rules figure');
-const adjustment = ruleFigure.querySelector('.adjustment');
+const drawing = document.getElementById('rules');
+const adjustment = document.querySelector('.adjustment');
 const assembly = document.getElementById('assembly');
 const bay = assembly.querySelector('[data-bay]').cloneNode();
 const endPier = assembly.lastElementChild;
-const perspective = document.querySelector('#versions .enlarge');
+const perspective = document.getElementById('versions');
 const view = perspective.querySelector('img');
 const compare = document.querySelector('.compare');
-const choices = [...compare.querySelectorAll('button')];
+const modes = [...compare.querySelectorAll('button')];
+
+function chooseView(id) {
+  for (const button of modes) {
+    const selected = button.dataset.mode === id;
+    document.getElementById(button.dataset.mode).hidden = !selected;
+    button.setAttribute('aria-pressed', String(selected));
+  }
+}
+
 function renderCount(count) {
   input.value = count;
   const n = input.valueAsNumber;
@@ -68,19 +77,29 @@ function renderCount(count) {
   row.append(endPier);
   assembly.replaceChildren(row);
   assembly.setAttribute('transform', 'translate(' + (600 - n * 44) + ' 0)');
-  ruleFigure.querySelector('svg').setAttribute('aria-label', 'Elevation and plan of a colonnade with ' + label + '.');
-  ruleFigure.querySelector('a').dataset.title = label + ' · Illustrative elevation and plan';
+  drawing.querySelector('svg').setAttribute('aria-label', 'Elevation and plan of a colonnade with ' + label + '.');
+  drawing.dataset.title = label + ' · Illustrative elevation and plan';
   const src = 'assets/arcade-' + n + '.webp';
   perspective.href = src;
   perspective.dataset.title = 'Inside the arcade · ' + label + ' · Illustrative 3D model';
   view.src = src;
   view.alt = 'View along ' + label + ' of a model arcade. Light falls between the columns on the right and across the tiled floor.';
-  for (const btn of choices) btn.setAttribute('aria-pressed', btn.dataset.version === input.value ? 'true' : 'false');
   document.getElementById('count').textContent = label;
-  document.getElementById('see').textContent = 'View from inside · ' + label;
 }
 input.addEventListener('input', () => renderCount(input.value));
 adjustment.querySelector('button').addEventListener('click', () => renderCount(input.defaultValue));
-for (const btn of choices) btn.addEventListener('click', () => renderCount(btn.dataset.version));
+for (const button of modes) button.addEventListener('click', () => chooseView(button.dataset.mode));
+
+// Older links point directly to the drawing or the interior view.
+function followViewLink() {
+  const id = location.hash.slice(1);
+  if (id === 'versions' || id === 'rules') {
+    chooseView(id);
+    document.getElementById(id).scrollIntoView();
+  }
+}
 renderCount(input.value);
 adjustment.hidden = compare.hidden = false;
+chooseView('versions');
+followViewLink();
+window.addEventListener('hashchange', followViewLink);
