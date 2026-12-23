@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="study" viewBox="0 0 1200 556" role="img" aria-label="Elevation and plan of a colonnade with 8 repeating bays.">
+  <defs>
+    <pattern id="dots" width="22" height="22" x="6" y="14" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.15" fill="#9eace0" opacity=".56"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0V5" stroke="#243cad" stroke-width="2.4"/>
+    </pattern>
+    <pattern id="screen" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 5L5 0L10 5L5 10ZM5 3L7 5L5 7L3 5Z" fill="none" stroke="#263e9e" stroke-width=".9"/>
+    </pattern>
+    <g id="pier">
+      <path d="M-6 233V170H6V233ZM-8 170V126H8V170Z" fill="#f6f7fd" stroke-width="1.7"/>
+      <path d="M-1 233V170H1V233ZM-1 170V126H1V170Z" fill="#283c90" stroke-width="1"/>
+      <path d="M-6 227H6M-8 166H8" stroke-width="1.25"/>
+      <path d="M-8 121V111H8V121ZM-8 240V233H8V240Z" fill="#f6f7fd" stroke-width="1.6"/>
+      <path d="M-7 326H7V336H-7ZM-6 442H-1V452H-6ZM1 442H6V452H1Z" fill="#223886"/>
+      <path d="M0 67V490" stroke-width="1.1" stroke-dasharray="8,4,2,4" opacity=".65"/>
+      <path d="M-6 80l12 -12M-6 483l12-12" stroke-width="2.75"/>
+    </g>
+    <g id="unit">
+      <g stroke-width="1.2" fill="#f6f7fd">
+        <path d="M0 111H88V233H0Z" fill="#e3e8f6" stroke="none"/>
+        <path d="M0 124H88V223H0Z" fill="url(#screen)" stroke="none"/>
+        <path d="M0 126H88V158L45 144L18 154L7 211H0Z" fill="#233678" stroke="none"/>
+        <path d="M0 112H88V145L80 144L44 132L8 144H0Z" stroke-width="2"/>
+        <path d="M0 118H88M0 125H88M9 147L44 135L79 147M7 222H80M0 229H88"/>
+        <path d="M0 233H88V240H0" stroke-width="1.75"/>
+        <path d="M0 239H88V248H0Z" stroke="none" fill="url(#hatch)"/>
+        <path d="M0 331H88V447H0Z" stroke="none"/>
+        <path d="M0 330H88M0 446H88M0 455H88M0 437H88M0 336H88" stroke-width="1.7"/>
+        <path d="M0 330H88V336H0Z" fill="url(#hatch)"/>
+        <path d="M-1 336H70L61 440L50 440L55 336H0Z" fill="#94a4d9" stroke="none" opacity=".4"/>
+        <path d="M0 361H88M0 386H88M0 411H88M22 336V437M44 336V437M66 336V437" opacity=".48" stroke-width=".85"/>
+        <path d="M0 74H88M0 477H88"/>
+      </g>
+      <use href="#pier"/>
+    </g>
+  </defs>
+  <path d="M0 0H1200V556H0Z" fill="#eff2fc"/>
+  <path d="M0 0H1200V556H0Z" fill="url(#dots)"/>
+  <g stroke="#233e9c" fill="none">
+    <path d="M42 111H1158M42 240H1158M42 330H1158M42 446H1158" opacity=".42" stroke-width="1.25"/>
+    <path d="M54 103V248M1146 322V454M48 117l12-12M48 246l12-12M1140 336l12-12M1140 452l12-12" stroke-width="2"/>
+    <g id="assembly" transform="translate(248 0)">
+      <use href="#unit" data-bay="" x="0"/>
+      <use href="#unit" data-bay="" x="88"/>
+      <use href="#unit" data-bay="" x="176"/>
+      <use href="#unit" data-bay="" x="264"/>
+      <use href="#unit" data-bay="" x="352"/>
+      <use href="#unit" data-bay="" x="440"/>
+      <use href="#unit" data-bay="" x="528"/>
+      <use href="#unit" data-bay="" x="616"/>
+      <use href="#pier" x="704"/>
+    </g>
+  </g>
+</svg>
